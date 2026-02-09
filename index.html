@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cyber Ethics & Cyber Crime</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ===== GLOBAL RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* ===== THEME VARIABLES ===== */
+:root {
+  --bg-main: radial-gradient(circle at top, #0a0f2c, #000);
+  --text-main: #e0f7ff;
+  --accent: #00f7ff;
+  --box-bg: rgba(0,0,0,0.45);
+}
+
+/* LIGHT MODE */
+body.light {
+  --bg-main: linear-gradient(135deg, #e8faff, #ffffff);
+  --text-main: #001a2e;
+  --accent: #0077ff;
+  --box-bg: rgba(255,255,255,0.6);
+}
+
+/* ===== BODY ===== */
+body {
+  background: var(--bg-main);
+  color: var(--text-main);
+  overflow: hidden;
+  transition: background 0.6s, color 0.6s;
+}
+
+/* ===== ROBOT MOVING BACKGROUND ===== */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(0,247,255,0.06) 1px, transparent 1px),
+    linear-gradient(rgba(0,247,255,0.06) 1px, transparent 1px);
+  background-size: 80px 80px;
+  animation: robotMove 40s linear infinite;
+  z-index: -1;
+  will-change: transform;
+}
+
+@keyframes robotMove {
+  from { transform: translate(0,0); }
+  to { transform: translate(200px,120px); }
+}
+
+
+/* ===== SLIDE CONTAINER ===== */
+#presentation {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  transition: transform 1s ease-in-out;
+}
+
+p {
+  max-width: 700px;
+}
+
+.type {
+  white-space: pre-wrap;   /* 👈 preserves spaces & line breaks */
+}
+
+/* ===== CYBER TEXT ANIMATION ===== */
+.animate-text {
+  animation: cyberPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes cyberPulse {
+  0% {
+    text-shadow: 0 0 5px var(--accent);
+    opacity: 0.85;
+  }
+  50% {
+    text-shadow: 0 0 25px var(--accent);
+    opacity: 1;
+  }
+  100% {
+    text-shadow: 0 0 5px var(--accent);
+    opacity: 0.85;
+  }
+}
+
+/* ===== SLIDE ===== */
+.slide {
+  min-width: 100vw;
+  height: 100vh;
+  padding: 100px 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* 👈 KEY FIX */
+  gap: 25px;                   /* 👈 SPACE BETWEEN ELEMENTS */
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== TITLES ===== */
+h1, h2 {
+  color: var(--accent);
+  text-shadow: 0 0 20px var(--accent);
+}
+
+h1 {
+  font-size: 3.5rem;
+  margin-bottom: 20px;
+}
+
+h2 {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+
+/* ===== TEXT ===== */
+p, li {
+  font-size: 1.2rem;
+  line-height: 1.7;
+  max-width: 900px;
+}
+
+/* ===== LIST ===== */
+ul {
+  margin-top: 15px;
+  list-style: none;
+}
+
+ul li::before {
+  content: "▸ ";
+  color: var(--accent);
+}
+
+/* ===== CYBER BOX ===== */
+.cyber-box {
+  border: 2px solid var(--accent);
+  padding: 25px;
+  margin-top: 20px;
+  border-radius: 12px;
+  background: var(--box-bg);
+  box-shadow: 0 0 25px rgba(0, 247, 255, 0.4);
+}
+
+/* ===== EXPLANATION TEXT BOX ===== */
+.example-text {
+  border-left: 5px solid var(--accent);   /* 👈 strong visual guide */
+  padding: 20px 25px;
+  background: rgba(0,0,0,0.35);
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(0,247,255,0.25);
+  max-width: 520px;
+}
+
+.example-text p {
+  font-size: 1.15rem;
+  line-height: 1.8;
+}
+
+/* ===== NEXT BUTTON ===== */
+#nextBtn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  padding: 15px 30px;
+  font-size: 1.1rem;
+  background: linear-gradient(45deg, var(--accent), #0077ff);
+  color: #000;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 0 25px var(--accent);
+}
+
+/* ===== MODE TOGGLE ===== */
+#modeToggle {
+  position: fixed;
+  top: 25px;
+  right: 30px;
+  padding: 10px 20px;
+  background: transparent;
+  color: var(--accent);
+  border: 2px solid var(--accent);
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0.5;
+  font-size: 0.9rem;
+}
+
+.subtitle {
+  opacity: 0.85;
+  font-size: 1.25rem;
+  max-width: 720px;
+}
+
+/* ===== PROGRESS BAR ===== */
+#progress-container {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: rgba(255,255,255,0.1);
+  z-index: 100;
+}
+
+#progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(
+    90deg,
+    var(--accent),
+    #00ffd5
+  );
+  box-shadow: 0 0 15px var(--accent);
+  transition: width 0.6s ease;
+}
+
+
+/* ===== SLIDE INDICATOR ===== */
+#slide-indicator {
+  position: fixed;
+  bottom: 14px;
+  right: 50%;
+  transform: translateX(50%);
+  font-size: 0.95rem;
+  color: var(--accent);
+  opacity: 0.8;
+  letter-spacing: 1px;
+  text-shadow: 0 0 10px var(--accent);
+  z-index: 101;
+  pointer-events: none;
+}
+/* ===== CYBER IMAGE BLOCK ===== */
+/* ===== BIG CYBER IMAGE (LEFT) ===== */
+.cyber-image {
+  width: 260px;          /* 👈 BIGGER */
+  height: 260px;         /* 👈 BIGGER */
+  border: 3px solid var(--accent);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 6rem;       /* 👈 ICON BIGGER */
+  color: var(--accent);
+  box-shadow: 
+    0 0 30px rgba(0,247,255,0.6),
+    inset 0 0 20px rgba(0,247,255,0.3);
+  background: linear-gradient(
+    145deg,
+    rgba(0,247,255,0.08),
+    rgba(0,0,0,0.6)
+  );
+  flex-shrink: 0;        /* 👈 prevents shrinking */
+}
+
+
+/* layout for example slides */
+.example-layout {
+  display: flex;
+  gap: 60px;              /* 👈 MORE SPACE BETWEEN IMAGE & TEXT */
+  align-items: center;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+/* ===== MAIN CYBERCRIME IMAGE LAYOUT ===== */
+.main-crime-layout {
+  display: flex;
+  align-items: center;
+  gap: 70px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+/* BIG REAL IMAGE */
+.main-crime-image {
+  width: 360px;        /* 👈 BIG */
+  height: auto;
+  border-radius: 22px;
+  border: 3px solid var(--accent);
+  box-shadow:
+    0 0 35px rgba(0,247,255,0.6),
+    inset 0 0 15px rgba(0,247,255,0.3);
+  background: #000;
+}
+
+/* TEXT SIDE */
+.main-crime-text {
+  max-width: 520px;
+  border-left: 5px solid var(--accent);
+  padding-left: 25px;
+}
+
+.main-crime-text p {
+  font-size: 1.2rem;
+  line-height: 1.8;
+}
+/* ===== SCROLLABLE SLIDES ===== */
+.slide {
+  height: 100vh;
+  overflow-y: auto;        /* 👈 enables vertical scroll */
+  overflow-x: hidden;
+  padding: 60px 80px 90px; /* bottom padding avoids progress bar overlap */
+  scroll-behavior: smooth;
+}
+
+/* Custom cyber scrollbar */
+.slide::-webkit-scrollbar {
+  width: 6px;
+}
+
+.slide::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.slide::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    var(--accent),
+    #0ff
+  );
+  border-radius: 10px;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 45px;
+  right: 40px;
+  font-size: 0.9rem;
+  opacity: 0.5;
+  animation: float 2s infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+</style>
+</head>
+
+<body>
+
+<button id="modeToggle">🌙 / ☀️</button>
+
+<div id="presentation">
+
+  <section class="slide">
+    <h1 class="type">Cyber Ethics & Cyber Crime</h1>
+  <p class="type subtitle">
+A futuristic presentation on ethical behavior in cyberspace and modern cyber crimes.Cyberspace is no longer just a tool its becoming our second reality, powered by AI, immersive worlds, and brain linked systems. Cyber ethics defines how we act responsibly in this borderless domain respecting digital rights, preventing harm, and balancing innovation with accountability. At the same time, cyber criminals exploit these advances through Different cybercrimes like hacking , ransomware , identity theft , malware . This forward-looking presentation examines today’s ethical dilemmas and tomorrow’s most dangerous cyber threats and why acting now matters.
+
+
+</p>
+
+    </p>
+    <div class="footer">Use → arrow or Next button</div>
+  </section>
+
+  <section class="slide">
+    <h2 class="type">What is Cyber Ethics?</h2>
+    <div class="cyber-box">
+      <p class="type">Cyber ethics (also called internet ethics or digital ethics) means doing the right thing when you are online or using any digital technology like computers, smartphones, social media, games, or the internet. It is basically the moral rules and good manners we should follow in the digital world, just like we follow good behavior in real life (school, home, or with friends). The internet is like a huge playground where millions of people meet every day. If everyone behaves badly, it becomes unsafe and unfair. Good cyber ethics helps make the online world safe, fair, and fun for everyone.
+Real-Life Example
+Imagine Riya posts a funny photo of her friend Sam on Instagram without asking.
+ Sam feels very embarrassed and stops talking to Riya.
+→ This breaks cyber ethics because Riya did not respect Sam’s privacy and feelings.
+Good cyber ethics would be:
+ Ask first → “Sam, can I post this photo? It’s really funny!”
+ → If Sam says no
+ → don’t post it.
+</p>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2 class="type">Importance of Cyber Ethics</h2>
+    <ul>
+<li> Keeps the internet safe for all users </li>
+<li>Protects privacy and personal information </li>
+<li>  Builds trust in online activities and relationships</li>
+<li> Reduces cyberbullying and emotional harm</li>
+<li> Prevents stealing, hacking, and piracy</li>
+<li> Stops the spread of fake news and misinformation</li>
+<li> Promotes responsible and fair digital behavior</li>
+<li> Helps create a better, kinder, and more secure online world</li>
+    </ul>
+  </section>
+
+  <section class="slide">
+    <h2 class="type">Commandments of Cyber Ethics</h2>
+    <ul>
+    <li> Respect other people’s privacy – never share or misuse anyone’s personal information without permission</li>
+<li>Be honest online – don’t lie, create fake profiles, or cheat others</li>
+<li>Do not bully or hurt anyone – avoid mean comments, trolling, or cyberbullying</li>
+<li>Do not steal digital things – no hacking, piracy, or using someone else’s work without credit</li>
+<li>Think before you post – check if it’s true, kind, and won’t harm anyone</li>
+<li>Protect your own information – use strong passwords and don’t share personal details carelessly</li>
+<li>Report bad or dangerous behavior – tell an adult or the platform if you see bullying, threats, or illegal content</li>
+<li>Use the internet responsibly – don’t spread fake news, hate, or anything that can cause harm</li>
+    </ul>
+  </section>
+
+   <section class="slide">
+    <h2 class="type">Concept of Cyber Crime </h2>
+    <div class="cyber-box">
+      <p class="type">Cyber crime (also called online crime or internet crime) is any bad or illegal activity that happens using computers, smartphones, the internet, or digital devices.
+It means criminals use technology to hurt people, steal money, damage things, or break laws — but they do it online or through digital tools.
+Why it’s bad:
+It can take your money fast, make you feel scared or sad, hurt companies, or even stop important services like hospitals. Criminals hide easily online, so it’s hard to catch them.
+Stay safe by: using strong passwords, not clicking unknown links, and being careful who you talk to online.
+Cyber crime is growing fast, but being smart helps you stay protected! 🚨</p>
+    </div>
+  </section>
+  <section class="slide">
+    <h2 class="type">Prevention of Cyber crime</h2>
+    <ul>
+<li>Use strong and unique passwords for every account (mix letters, numbers, symbols)</li>
+<li>Turn on two-factor authentication (2FA) wherever possible</li>
+<li>Never click on suspicious links or open unknown email attachments</li>
+<li>Don’t share personal information (passwords, OTP, bank details) with anyone online</li>
+<li>Keep your phone, computer, and apps updated with the latest security patches</li>
+<li>Install and regularly update good antivirus/antimalware software</li>
+<li>Be careful on public Wi-Fi – avoid banking or sensitive work</li>
+<li>Think before posting or sharing anything online – check if it’s safe</li>
+<li>Don’t download free software, movies, or games from untrusted websites</li>
+    </ul>
+  </section>
+
+ <section class="slide">
+  <h2 class="type">Hacking</h2>
+
+  <div class="main-crime-layout">
+    <img src="image1.jpg" alt="Hacking" class="main-crime-image">
+
+    <div class="main-crime-text">
+      <p>
+        Hacking refers to unauthorized access to computer systems or networks
+        with the intention of stealing, altering, or destroying data. Hacking is when someone uses their computer skills to secretly get into another person’s computer, phone, account, website, or network without permission. It is like breaking into a locked house digitally — but instead of a door, they use codes, tricks, or weaknesses in the system.
+      </p>
+    </div>
+  </div>
+</section>
+
+  
+ <section class="slide">
+  <h2 class="type">Hacking Examples</h2>
+
+  <div class="example-layout">
+    <div class="cyber-image">💻</div>
+
+    <div class="example-text">
+      <p>
+       <li>A hacker illegally accesses a school database and changes student grades.</li>
+        <li>Steal passwords, bank details, photos, or private messages</li>
+<li>Take control of someone’s social media or email account</li>
+<li>Install viruses or spyware to spy on you</li>
+<li>Change, delete, or lock important files</li>
+<li>Steal money from online accounts or credit cards</li>
+<li>Break into companies, schools, hospitals, or government systems to cause trouble or steal big data</li>
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<section class="slide">
+  <h2 class="type">Phishing</h2>
+
+  <div class="main-crime-layout">
+    <img src="image2.jpeg" alt="Phishing Attack" class="main-crime-image">
+
+    <div class="main-crime-text">
+      <p>
+        Phishing is a cybercrime where attackers trick users into revealing
+        sensitive information such as passwords or bank details. Phishing is a common type of cyber crime where criminals trick people into giving away their secret information, like passwords, bank details, credit card numbers, or personal data. They do this by pretending to be someone trustworthy — like your bank, email company, government office, online shop, or even a friend.
+      </p>
+    </div>
+  </div>
+</section>
+<section class="slide">
+  <h2 class="type">How Phising Occurs</h2>
+
+  <div class="example-layout">
+    <div class="cyber-image">📧</div>
+
+    <div class="example-text">
+      <p>
+       <li>You get an email, text message (SMS), WhatsApp, or social media message that looks real.</li>
+        <li>It says something urgent like:
+          “Your account is locked — click here to fix it now!”
+          “You won a prize — enter your details to claim it.”
+          “Your bank card is blocked — verify now or lose access.”
+          “Someone tried to log in — secure your account here.”</li>
+<li>The message has a link that takes you to a fake website that looks exactly like the real one (e.g., fake bank login page).</li>
+<li>When you enter your username, password, OTP, or card details — the criminals steal them instantly.</li>
+
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2 class="type">Some Examples of Phising</h2>
+
+  <div class="example-layout">
+    <div class="cyber-image">📧</div>
+
+    <div class="example-text">
+      <p>
+       <li>Spear Phishing — targeted attack on one specific person (e.g., fake email to your company boss asking for money).</li>
+        <li>Smishing — phishing through SMS/text messages.</li>
+<li>Vishing — phishing through phone calls (voice phishing).</li>
+<li>Clone Phishing — they copy a real email you received before and change the link to a bad one.</li>
+Quick fact:
+Phishing is one of the most common ways people lose money online.
+Many big companies and millions of people get tricked every year because the fake messages look very real.
+
+      </p>
+    </div>
+  </div>
+</section>
+
+  <section class="slide">
+  <h2 class="type">Identity Theft</h2>
+
+  <div class="main-crime-layout">
+    <img src="image3.webp" alt="Identity Theft" class="main-crime-image">
+
+    <div class="main-crime-text">
+      <p>
+        Identity theft involves stealing someone’s personal information and using it to commit fraud or illegal activities. Identity theft is when a criminal steals your personal information and uses it to pretend to be you.They use your name, ID number, phone number, email, bank details, photos, or other private info to do bad things in your name — without you knowing.
+      </p>
+    </div>
+  </div>
+</section>
+
+  <section class="slide">
+  <h2 class="type">How Identity Theft Occurs</h2>
+
+  <div class="example-layout">
+    <div class="cyber-image">🪪</div>
+
+   <div class="example-text">
+      <p>
+       <li>Hackers steal your data from a company breach (like leaked passwords or card details)</li>
+        <li>They trick you with phishing emails or fake websites to give your info</li>
+<li>They find your details from old social media posts, lost wallet, or public records</li>
+<li>They buy stolen info from the dark web like credit card numbers</li>
+<li>They spy on you using malware/keyloggers on your device to capture what you type</li>
+
+      </p>
+    </div>
+  </div>
+</section>
+<section class="slide">
+  <h2 class="type">Some Examples of Identity Theft</h2>
+
+  <div class="example-layout">
+    <div class="cyber-image">🪪</div>
+
+    <div class="example-text">
+      <p>
+       <li>Financial identity theft — stealing money or creating debt in your name</li>
+        <li>Criminal identity theft — using your name when caught by police</li>
+<li>Medical identity theft — using your details for fake medical bills or treatments</li>
+<li>Child identity theft — stealing a child’s clean identity for years of fraud/li>
+Quick fact:
+Identity theft can ruin your credit score, block loans, or even get you in legal trouble for things you didn’t do.
+It often takes months or years to discover and fix — that’s why it’s very serious.
+
+      </p>
+    </div>
+  </div>
+</section>
+
+
+
+  <section class="slide">
+  <h2 class="type">Malware</h2>
+
+  <div class="main-crime-layout">
+    <img src="image4.webp" alt="Malware Attack" class="main-crime-image">
+
+    <div class="main-crime-text">
+      <p>
+        Malware is malicious software designed to damage systems,steal data, or disrupt normal computer operations. Malware is short for Malicious Software.It is any harmful program or code that criminals create to damage, spy on, steal from, or take control of your computer, phone, tablet, or other devices.
+      </p>
+    </div>
+  </div>
+</section>
+
+ <section class="slide">
+  <h2 class="type">Common types of malware</h2>
+
+  <div class="example-layout">
+    <div class="cyber-image">🦠</div>
+
+     <div class="example-text">
+      <p>
+       <li>Virus — spreads by attaching itself to files or programs; it can delete files, slow down your device, or steal data when you open infected files.</li>
+        <li>Worm — spreads automatically over the internet or networks without needing you to click anything; it can overload systems or open backdoors for hackers.</li>
+<li>Spyware — secretly watches what you do: records keystrokes (to steal passwords), takes screenshots, tracks your browsing, or spies through your camera/mic.</li>
+<li>Trojan (or Trojan horse) — pretends to be a useful app, game, or file (like a free movie or antivirus); once installed, it lets criminals in to steal passwords, spy, or install more bad stuff.</li>
+<li>Adware — bombards you with unwanted ads, pop-ups, and redirects; it slows your device and sometimes collects your data to show targeted ads.</li>
+<li>Rootkit — hides deep in your system so antivirus can’t find it; gives hackers full secret control over your device.</li>
+
+      </p>
+    </div>
+  </div>
+</section>
+
+ <section class="slide">
+  <h2 class="type">How malware usually gets on your device:</h2>
+
+  <div class="example-layout">
+    <div class="cyber-image">🦠</div>
+
+   <div class="example-text">
+      <p>
+       <li>Clicking bad links in emails, messages, or websites (phishing)</li>
+        <li>Downloading free/pirated software, games, movies, or cracks</li>
+<li>Opening infected email attachments</li>
+<li>Visiting unsafe or hacked websites</li>
+<li>Using infected USB drives or public computers</li>
+
+      </p>
+    </div>
+  </div>
+</section>
+
+ <section class="slide">
+  <h2 class="type">What malware can do to you:</h2>
+
+  <div class="example-layout">
+    <div class="cyber-image">🦠</div>
+
+   <div class="example-text">
+      <p>
+       <li>Steal bank details, passwords, photos, or personal info</li>
+        <li>Lock your files and demand ransom</li>
+<li>Use your device to attack others (botnet)</li>
+<li>Spy on your private life (camera, mic, location)</li>
+<li>how annoying ads or change your browser settings</li>
+Quick fact:
+Millions of new malware samples appear every day.
+
+      </p>
+    </div>
+  </div>
+</section>
+
+
+
+
+  <section class="slide">
+  <h2 class="type">Ransomware</h2>
+
+  <div class="main-crime-layout">
+    <img src="what-is-ransomware-on-a-computer.png" alt="Ransomware Attack" class="main-crime-image">
+
+    <div class="main-crime-text">
+      <p>
+        Ransomware locks or encrypts data and demands payment in exchange for restoring access. Ransomware is a dangerous type of malware (bad software) that locks your important files or your whole device so you cannot open or use them.The criminals then demand money (a “ransom”) to give you the key to unlock everything again
+        Ransomware = Malware that kidnaps your files or computer and asks for money to set them free.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2 class="type">How Ransomware usually works</h2>
+
+  <div class="example-layout">
+    <div class="cyber-image">🔒</div>
+
+   <div class="example-text">
+      <p>
+       <li>You get tricked into downloading it (through phishing email, fake update, bad link, or infected file)</li>
+        <li>Once inside your device, it quietly encrypts (locks) your photos, documents, videos, school projects, or business files</li>
+<li>A scary message pops up on your screen saying:
+“Your files are encrypted! Pay us $500–$5000 in Bitcoin within 3 days or lose everything forever.”</li>
+<li>They give you a Bitcoin wallet address to send the money</li>
+<li>Even if you pay, many times they don’t send the key — or they ask for more money</li>
+
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<section class="slide">
+  <h2 class="type">Common ways people get ransomware:</h2>
+
+  <div class="example-layout">
+    <div class="cyber-image">🔒</div>
+
+   <div class="example-text">
+      <p>
+       <li>Clicking suspicious email attachments (“invoice.pdf”, “urgent document”)</li>
+        <li>Downloading pirated movies, games, or cracked software</li>
+<li>Visiting hacked or unsafe websites</li>
+<li>Using old software with security holes (not updated)</li>
+<li>Opening links from WhatsApp, Telegram, or social media messages</li> 
+Quick fact:
+Ransomware attacks happen every few seconds around the world.
+Hospitals, schools, companies, and even police departments have paid millions because they couldn’t afford to lose data.
+
+      </p>
+    </div>
+  </div>
+</section>
+
+  <section class="slide">
+    <h1 class="type animate-text">Stay Ethical. Stay Secure.</h1>
+
+    <div class="scroll-hint">Scroll ↓</div>
+
+  </section>
+
+</div>
+
+<button id="nextBtn">Next →</button>
+
+<script>
+/* ===== SLIDE CONTROL ===== */
+let currentSlide = 0;
+const slides = document.querySelectorAll(".slide");
+const presentation = document.getElementById("presentation");
+
+/* track typed slides */
+const typedSlides = new Set();
+
+function updateSlide() {
+  presentation.style.transform = `translateX(-${currentSlide * 100}vw)`;
+  runTypingOnce();
+  updateProgress();
+  updateSlideIndicator();
+
+  // Reset scroll on slide change
+  slides[currentSlide].scrollTop = 0;
+}
+
+function updateProgress() {
+  const progress = ((currentSlide + 1) / slides.length) * 100;
+  document.getElementById("progress-bar").style.width = progress + "%";
+}
+
+
+document.getElementById("nextBtn").onclick = () => {
+  if (currentSlide < slides.length - 1) currentSlide++;
+  updateSlide();
+};
+
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight" && currentSlide < slides.length - 1) currentSlide++;
+  if (e.key === "ArrowLeft" && currentSlide > 0) currentSlide--;
+  updateSlide();
+});
+
+/* ===== OPTIMIZED AI TYPING (RUNS ONCE PER SLIDE) ===== */
+function runTypingOnce() {
+  if (typedSlides.has(currentSlide)) return;
+  typedSlides.add(currentSlide);
+
+  slides[currentSlide].querySelectorAll(".type").forEach(el => {
+  function runTypingOnce() {
+  if (typedSlides.has(currentSlide)) return;
+  typedSlides.add(currentSlide);
+
+  slides[currentSlide].querySelectorAll(".type").forEach(el => {
+    const text = el.dataset.text || el.textContent; // 👈 FIX
+    el.dataset.text = text;
+    el.textContent = "";
+
+    let i = 0;
+    const speed = 25;
+
+    const interval = setInterval(() => {
+      el.textContent += text[i];
+      i++;
+      if (i >= text.length) clearInterval(interval);
+    }, speed);
+  });
+}
+
+
+    const speed = 25;
+    const interval = setInterval(() => {
+      el.innerText += text.charAt(i++);
+      if (i >= text.length) clearInterval(interval);
+    }, speed);
+  });
+}
+
+runTypingOnce();
+
+/* ===== DARK/LIGHT MODE ===== */
+document.getElementById("modeToggle").onclick = () => {
+  document.body.classList.toggle("light");
+};
+
+function updateSlideIndicator() {
+  const indicator = document.getElementById("slide-indicator");
+  indicator.textContent = `${currentSlide + 1} / ${slides.length}`;
+}
+
+updateSlideIndicator();
+
+</script>
+<div id="progress-container">
+  <div id="progress-bar"></div>
+</div>
+
+<!-- Slide Indicator -->
+<div id="slide-indicator">1 / 1</div>
+
+</body>
+</html>
